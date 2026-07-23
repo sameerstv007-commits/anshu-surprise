@@ -1,0 +1,545 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+html,body{
+width:100%;
+height:100%;
+overflow:hidden;
+}
+
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#ff416c);
+background-size:400% 400%;
+animation:bgMove 12s ease infinite;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+#stars{
+position:fixed;
+left:0;
+top:0;
+width:100%;
+height:100%;
+background-image:
+radial-gradient(white 1px,transparent 1px),
+radial-gradient(#ffffff88 1px,transparent 1px);
+background-size:80px 80px,140px 140px;
+animation:starsMove 50s linear infinite;
+opacity:.8;
+z-index:0;
+}
+
+@keyframes starsMove{
+from{transform:translateY(0);}
+to{transform:translateY(-200px);}
+}
+
+.container{
+position:relative;
+z-index:5;
+display:flex;
+justify-content:center;
+align-items:center;
+width:100%;
+}
+
+.glass{
+width:380px;
+padding:35px;
+border-radius:30px;
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.2);
+box-shadow:0 0 35px rgba(255,0,120,.35);
+text-align:center;
+color:white;
+}
+
+.smallText{
+font-size:18px;
+margin-bottom:15px;
+letter-spacing:2px;
+}
+
+#title{
+font-size:55px;
+line-height:1.1;
+text-shadow:0 0 20px #ff66cc;
+animation:pulse 2s infinite;
+}
+
+#title span{
+color:#ff7eb3;
+}
+
+#message{
+margin-top:25px;
+font-size:20px;
+line-height:1.7;
+}
+
+#loveBtn{
+margin-top:30px;
+padding:15px 35px;
+border:none;
+border-radius:50px;
+background:white;
+color:#ff2d75;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+#loveBtn:hover{
+transform:scale(1.08);
+}
+
+@keyframes pulse{
+50%{
+transform:scale(1.05);
+}
+}
+
+#fireworks{
+position:fixed;
+left:0;
+top:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:2;
+}32
+
+.heart{
+position:fixed;
+bottom:-40px;
+animation:floatHeart linear forwards;
+pointer-events:none;
+z-index:100;
+}
+
+@keyframes floatHeart{
+
+0%{
+transform:translateY(0) scale(.6);
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh) scale(1.6);
+opacity:0;
+}
+
+}
+#intro{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#000;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+transition:1s;
+}
+
+#typing{
+color:white;
+font-size:42px;
+text-align:center;
+text-shadow:0 0 20px hotpink;
+letter-spacing:3px;
+}
+
+.hideIntro{
+opacity:0;
+visibility:hidden;
+}
+/* ---------- 3D Heart ---------- */
+
+.heart3d{
+font-size:75px;
+margin-top:25px;
+animation:heartbeat 1s infinite;
+filter:drop-shadow(0 0 20px #ff0066);
+}
+
+@keyframes heartbeat{
+
+0%{
+transform:scale(1);
+}
+
+25%{
+transform:scale(1.25);
+}
+
+50%{
+transform:scale(.9);
+}
+
+75%{
+transform:scale(1.18);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
+/* ---------- Forever Button ---------- */
+
+#foreverBtn{
+
+margin-top:25px;
+padding:16px 35px;
+font-size:18px;
+border:none;
+border-radius:50px;
+background:linear-gradient(45deg,#ff4d88,#ff0066);
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:.35s;
+box-shadow:0 0 20px rgba(255,0,102,.45);
+
+}
+
+#foreverBtn:hover{
+
+transform:scale(1.08);
+
+box-shadow:
+0 0 20px hotpink,
+0 0 45px deeppink;
+
+}
+
+/* ---------- Signature ---------- */
+
+.signature{
+
+margin-top:25px;
+font-size:18px;
+color:white;
+line-height:1.7;
+opacity:.9;
+
+}
+
+.signature span{
+
+font-size:24px;
+font-weight:bold;
+color:#ff99cc;
+text-shadow:0 0 15px hotpink;
+
+}
+/* ========================= */
+/* STORY SCREEN */
+/* ========================= */
+
+#storyScreen{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:#000;
+
+display:flex;
+
+justify-content:center;
+align-items:center;
+
+text-align:center;
+
+z-index:99999;
+
+opacity:0;
+visibility:hidden;
+
+transition:1s;
+
+padding:30px;
+
+}
+
+#storyScreen.show{
+
+opacity:1;
+visibility:visible;
+
+}
+
+.storyBox{
+
+color:white;
+
+animation:fadeStory 2s;
+
+}
+
+.storyHeart{
+
+font-size:80px;
+
+animation:heartbeat 1s infinite;
+
+margin-bottom:25px;
+
+}
+
+.storyBox h1{
+
+font-size:55px;
+
+margin-bottom:20px;
+
+}
+
+.storyBox p{
+
+font-size:26px;
+
+line-height:1.7;
+
+opacity:.9;
+
+}
+
+.tapText{
+
+margin-top:60px;
+
+font-size:22px;
+
+animation:blink 1.2s infinite;
+
+color:#ff7eb3;
+
+}
+
+@keyframes blink{
+
+50%{
+
+opacity:.3;
+
+}
+
+}
+
+@keyframes fadeStory{
+
+from{
+
+opacity:0;
+
+transform:translateY(40px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+#storyText{
+
+font-size:34px;
+
+line-height:1.6;
+
+transition:.6s;
+
+color:white;
+
+text-shadow:0 0 20px hotpink;
+
+}
+.signature span{
+
+font-size:24px;
+font-weight:bold;
+color:#ff99cc;
+text-shadow:0 0 15px hotpink;
+
+}
+
+/* 👇 Iske niche paste karna hai */
+
+#storyText{
+
+font-size:34px;
+line-height:1.6;
+transition:.6s;
+color:white;
+text-shadow:0 0 20px hotpink;
+
+}
+
+#yesBtn,#noBtn{
+
+margin:20px;
+padding:18px 35px;
+font-size:22px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+
+}
+
+#yesBtn{
+
+background:#ff0066;
+color:white;
+
+}
+
+#noBtn{
+
+background:white;
+color:black;
+position:relative;
+
+}
+
+/* ========================= */
+/* YES / NO EFFECT */
+/* ========================= */
+
+#yesBtn{
+
+transition:.35s;
+
+box-shadow:0 0 25px hotpink;
+
+}
+
+#yesBtn:hover{
+
+transform:scale(1.1);
+
+}
+
+#noBtn{
+
+transition:.25s;
+
+}
+
+#noBtn:active{
+
+transform:scale(.9);
+
+}
+
+.rose{
+
+position:fixed;
+
+top:-50px;
+
+font-size:28px;
+
+pointer-events:none;
+
+z-index:9999;
+
+animation:fallRose linear forwards;
+
+}
+
+@keyframes fallRose{
+
+0%{
+
+transform:translateY(-50px) rotate(0deg);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(110vh) rotate(720deg);
+
+opacity:0;
+
+}
+
+}
+
+.shooting-star{
+
+position:fixed;
+
+width:2px;
+height:120px;
+
+background:linear-gradient(white,transparent);
+
+transform:rotate(45deg);
+
+pointer-events:none;
+
+z-index:5;
+
+animation:shoot 1.4s linear forwards;
+
+}
+
+@keyframes shoot{
+
+0%{
+
+opacity:1;
+
+transform:translate(0,0) rotate(45deg);
+
+}
+
+100%{
+
+opacity:0;
+
+transform:translate(450px,450px) rotate(45deg);
+
+}
+
+}
+
+body.loveMode{
+
+animation:none;
+
+background:radial-gradient(circle,#ff6fa5,#ff2d75,#2d1457,#09091f);
+
+transition:1.5s;
+
+}
